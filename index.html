@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziyakhmetova Alfiya | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Montserrat, sans-serif;
+    background: #f3f8fc;
+    color: #263f59;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 24px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(243,248,252,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #cbdfea;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #709abd;
+}
+
+.hero {
+    position: relative;
+    min-height: 85vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dcebf6;
+    text-align: center;
+}
+
+.hero-art {
+    position: absolute;
+    inset: 0;
+    background: url("images/illustrations/01.webp")
+        center / cover no-repeat;
+    animation: cinematic 22s ease-in-out infinite alternate;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(15,35,60,.23),
+        rgba(15,35,60,.65)
+    );
+}
+
+.hero-content {
+    position: relative;
+    color: white;
+    padding: 40px 20px;
+    animation: appear 1.5s ease both;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 6vw, 85px);
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin: 25px 0;
+}
+
+.hero p {
+    line-height: 1.8;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 28px;
+    margin-top: 25px;
+    border: 1px solid currentColor;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #e1edf7;
+    color: #263f59;
+    transform: translateY(-4px);
+}
+
+@keyframes cinematic {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    padding: 80px 7%;
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    font-size: 38px;
+    font-weight: 400;
+    margin: 0 0 40px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 45px 30px;
+}
+
+.project {
+    display: block;
+    animation: appear .8s both;
+}
+
+.cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #dcebf7;
+    border-radius: 5px;
+    box-shadow: 0 8px 25px #263f5915;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .7s;
+}
+
+.project:hover img {
+    transform: scale(1.035);
+}
+
+.cover span {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    background: #f3f8fcee;
+    padding: 10px 15px;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+.project h3 {
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.project p {
+    color: #526f8b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.about {
+    background: #e1edf7;
+}
+
+.about p,
+#project-description {
+    max-width: 820px;
+    line-height: 1.9;
+}
+
+.contact {
+    text-align: center;
+}
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.socials a {
+    border: 1px solid #799dbd;
+    border-radius: 30px;
+    padding: 14px 25px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: #263f59;
+    color: white;
+    transform: translateY(-3px);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 12px;
+    border-top: 1px solid #cbdfea;
+}
+
+#project-view h1 {
+    font-size: clamp(32px,5vw,60px);
+    font-weight: 400;
+}
+
+.artworks {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: start;
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.artworks button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: zoom-in;
+}
+
+.artworks img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+}
+
+.project-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 50px;
+}
+
+dialog {
+    border: 0;
+    border-radius: 6px;
+    background: #f3f8fc;
+    color: #263f59;
+    width: min(1200px,96vw);
+    max-height: 94vh;
+    padding: 20px;
+}
+
+dialog::backdrop {
+    background: rgba(12,25,42,.94);
+}
+
+dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    margin: 15px auto;
+    object-fit: contain;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    border: 1px solid #bcd6eb;
+    background: #e1edf7;
+    color: #263f59;
+    padding: 10px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .gallery,
+    .artworks {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: 1px;
+    }
+
+    .hero {
+        min-height: 72vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="#home">ALFIYARTIST</a>
+
+    <nav>
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="home-view">
+
+    <div class="hero">
+        <div class="hero-art"></div>
+        <div class="hero-shade"></div>
+
+        <div class="hero-content">
+            <div class="subtitle">
+                Visual Development & Environment Art
+            </div>
+
+            <h1>Ziyakhmetova<br>Alfiya</h1>
+
+            <p>2D Artist · Background Artist</p>
+            <p>Creating worlds for animation and games.</p>
+
+            <a class="button" href="#works">
+                Explore my projects ↓
+            </a>
+        </div>
+    </div>
+
+    <section id="works">
+        <h2 class="section-title">Selected projects</h2>
+        <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">About me</h2>
+
+        <p>
+            Hi! I'm Alfiya Ziyakhmetova, a 2D artist
+            passionate about background painting,
+            environment design and visual storytelling
+            for animation and games.
+        </p>
+
+        <p>
+            I believe that environments can tell stories
+            beyond words through color, composition,
+            lighting and atmosphere.
+        </p>
+
+        <h3>Software</h3>
+
+        <p>
+            Clip Studio Paint · Toon Boom Harmony ·
+            Krita · After Effects · CapCut
+        </p>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Let's get in touch</h2>
+
+        <a href="mailto:alfiyartist@gmail.com">
+            alfiyartist@gmail.com
+        </a>
+
+        <div class="socials">
+            <a href="https://www.instagram.com/sta.rmeowmeow/?hl=ru"
+               target="_blank" rel="noopener noreferrer">
+                Instagram ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/альфия-зияхметова-8b2a9841a/"
+               target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<main id="project-view" hidden>
+    <section>
+        <a href="#works">← All projects</a>
+
+        <h1 id="project-title"></h1>
+        <p id="project-role"></p>
+        <p id="project-description"></p>
+
+        <div id="artworks" class="artworks"></div>
+
+        <div class="project-nav">
+            <a id="previous-project">← Previous project</a>
+            <a id="next-project">Next project →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 Alfiya Ziyakhmetova
+</footer>
+
+<dialog id="viewer">
+    <div class="controls">
+        <button id="close">Close ✕</button>
+    </div>
+
+    <img id="large-image" alt="Artwork">
+
+    <div class="controls">
+        <button id="previous-image">←</button>
+        <span id="counter"></span>
+        <button id="next-image">→</button>
+    </div>
+</dialog>
+
+<script>
+
+const numbered = count =>
+    Array.from({length: count}, (_, i) =>
+        String(i + 1).padStart(2, "0") + ".webp"
+    );
+
+const projects = [
+    {
+        folder: "umay",
+        title: "UMAIDYN KOZ JASI",
+        role: "Environment Design · Backgrounds · Color Grading",
+        description: "A story inspired by Kazakh mythology, following a mother into a mysterious underworld. My work explores traditional architecture, atmospheric environments, lighting and visual storytelling.",
+        cover: "07.webp",
+        files: numbered(16)
+    },
+    {
+        folder: "qyzyl-tymaq",
+        title: "QYZYL TYMAQ",
+        role: "Background Art · Style Adaptation",
+        description: "A reimagining of Little Red Riding Hood. Background painting and lighting exploration for forests, architecture and interior environments.",
+        cover: "13.webp",
+        files: numbered(16)
+    },
+    {
+        folder: "mirror",
+        title: "MIRROR",
+        role: "Environment Design · Background Art",
+        description: "A family story exploring the relationship between a mother and daughter. The environments use stylized architecture, composition and color to express the emotional atmosphere of the film.",
+        cover: "ДОМ общий план.webp",
+        files: [
+            "ДОМ общий план.webp",
+            "БАМ.webp",
+            "диван поближе.webp",
+            "диван.webp",
+            "зеркало светлое.webp",
+            "зеркало темное.webp",
+            "конфликт К1.webp",
+            "конфликт К6.webp",
+            "конфликт К7.webp",
+            "креслы.webp",
+            "машина 1,00.webp",
+            "сцена перспектива.webp",
+            "сцена.webp",
+            "тест(2).webp"
+        ]
+    },
+    {
+        folder: "pinokio",
+        title: "PINOCCHIO",
+        role: "Design · Stylization · Illustration",
+        description: "A visual reinterpretation of the classic Pinocchio fairy tale, combining stylized illustrations with elements of Kazakh culture.",
+        cover: "03.webp",
+        files: numbered(3)
+    },
+    {
+        folder: "game-design",
+        title: "GAME DESIGN",
+        role: "Environment Concept Art · Visual Development",
+        description: "Early-stage environment concepts for a game, exploring composition, scale, value and spatial design.",
+        cover: "photo_2024-08-02_19-34-54.jpg",
+        files: [
+            "photo_2024-07-31_15-59-03.jpg",
+            "photo_2024-08-02_19-34-54 (2).jpg",
+            "photo_2024-08-02_19-34-54 (3).jpg",
+            "photo_2024-08-02_19-34-54 (4).jpg",
+            "photo_2024-08-02_19-34-54.jpg"
+        ]
+    },
+    {
+        folder: "illustrations",
+        title: "ILLUSTRATIONS",
+        role: "Personal Artwork · Digital Painting",
+        description: "A collection of personal illustrations exploring atmosphere, light, environments and visual storytelling.",
+        cover: "01.webp",
+        files: [
+            ...numbered(5),
+            "photo_2024-09-29_19-52-51.jpg"
+        ]
+    }
+];
+
+const $ = id => document.getElementById(id);
+
+function path(project, file) {
+    return "images/" + project.folder + "/" +
+        encodeURIComponent(file);
+}
+
+function makeImage(project, file) {
+    const img = document.createElement("img");
+    img.src = path(project, file);
+    img.alt = project.title;
+    img.loading = "lazy";
+    return img;
+}
+
+projects.forEach((project, i) => {
+    const card = document.createElement("a");
+    card.className = "project";
+    card.href = "#project/" + project.folder;
+    card.style.animationDelay = (i * .12) + "s";
+
+    const cover = document.createElement("div");
+    cover.className = "cover";
+
+    cover.append(makeImage(project, project.cover));
+
+    const label = document.createElement("span");
+    label.textContent = "VIEW PROJECT ↗";
+    cover.append(label);
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const role = document.createElement("p");
+    role.textContent = project.role;
+
+    card.append(cover, title, role);
+    $("gallery").append(card);
+});
+
+let activeProject;
+let activeImage = 0;
+
+function showProject(project) {
+    activeProject = project;
+
+    $("home-view").hidden = true;
+    $("project-view").hidden = false;
+
+    $("project-title").textContent = project.title;
+    $("project-role").textContent = project.role;
+    $("project-description").textContent =
+        project.description;
+
+    $("artworks").replaceChildren();
+
+    project.files.forEach((file, i) => {
+        const button = document.createElement("button");
+        button.append(makeImage(project, file));
+        button.onclick = () => {
+            showImage(i);
+            $("viewer").showModal();
+        };
+        $("artworks").append(button);
+    });
+
+    const i = projects.indexOf(project);
+
+    $("previous-project").href = "#project/" +
+        projects[(i + projects.length - 1) %
+        projects.length].folder;
+
+    $("next-project").href = "#project/" +
+        projects[(i + 1) % projects.length].folder;
+
+    document.title = project.title + " | Alfiya";
+    window.scrollTo(0, 0);
+}
+
+function showImage(i) {
+    const files = activeProject.files;
+
+    activeImage =
+        (i + files.length) % files.length;
+
+    $("large-image").src =
+        path(activeProject, files[activeImage]);
+
+    $("counter").textContent =
+        (activeImage + 1) + " / " + files.length;
+}
+
+$("close").onclick = () => $("viewer").close();
+
+$("previous-image").onclick =
+    () => showImage(activeImage - 1);
+
+$("next-image").onclick =
+    () => showImage(activeImage + 1);
+
+$("viewer").addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") {
+        showImage(activeImage - 1);
+    }
+    if (event.key === "ArrowRight") {
+        showImage(activeImage + 1);
+    }
+});
+
+function route() {
+    const hash = location.hash;
+
+    if (hash.startsWith("#project/")) {
+        const project = projects.find(
+            p => p.folder === hash.slice(9)
+        );
+
+        if (project) {
+            showProject(project);
+            return;
+        }
+    }
+
+    $("project-view").hidden = true;
+    $("home-view").hidden = false;
+
+    document.title = "Ziyakhmetova Alfiya | Portfolio";
+
+    const section = document.getElementById(hash.slice(1));
+
+    if (section && !section.hidden) {
+        section.scrollIntoView();
+    } else {
+        window.scrollTo(0, 0);
+    }
+}
+
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+
+</body>
+</html>
